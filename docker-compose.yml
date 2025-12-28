@@ -1,0 +1,21 @@
+version: "3.9"
+
+services:
+  app:
+    image: rust:latest
+    container_name: fs_app
+    working_dir: /usr/src/fs
+    volumes:
+      - .:/usr/src/fs
+      - ./files:/usr/src/fs/files
+      - ./static:/usr/src/fs/static
+      - .env:/usr/src/fs/.env
+    command: cargo run
+    ports:
+      - "3000:3000"
+    environment:
+      - RUST_LOG=debug
+      - PORT=3000
+
+volumes:
+  fs_files:
