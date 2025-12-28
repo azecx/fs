@@ -17,7 +17,6 @@ async fn main() {
     let app = Router::new()
         .route("/upload", post(upload::upload_file))
         .nest_service("/f", ServeDir::new("files"))
-        .fallback_service(ServeFile::new("static/index.html"))
         .layer(RequestBodyLimitLayer::new(1*1024*1024*1024)); //10gb 
 
     let listener = tokio::net::TcpListener::bind(&addr)
