@@ -1,6 +1,6 @@
 use std::{env, fs};
 use axum::{Router, routing::post};
-use tower_http::services::ServeDir;
+use tower_http::services::{ServeDir, ServeFile};
 use tower_http::limit::RequestBodyLimitLayer;
 
 mod upload;
@@ -17,7 +17,8 @@ async fn main() {
     let app = Router::new()
         .route("/upload", post(upload::upload_file))
         .nest_service("/f", ServeDir::new("files"))
-        .layer(RequestBodyLimitLayer::new(1024*1024*1024)); //1gb atm
+        .fallback_service(ServeFile::new("static/index.html"))
+        .layer(RequestBodyLimitLayer::new(1*1024*1024*1024)); //10gb 
 
     let listener = tokio::net::TcpListener::bind(&addr)
         .await
